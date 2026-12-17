@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 800" fill="none" preserveAspectRatio="none">
+<defs><linearGradient id="ink"><stop stop-color="#6479ff" stop-opacity="0"/><stop offset=".38" stop-color="#628dff"/><stop offset=".64" stop-color="#5ef8f5"/><stop offset="1" stop-color="#a698ff"/></linearGradient>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#fff" opacity=".17"/></pattern>
+<path id="curve" d="M -70 615 C 620 850, 645 -50, 1260 178 S 1490 500, 1650 555"/>
+<g id="rows"><use href="#curve"/><use href="#curve" transform="rotate(1 760 420)"/><use href="#curve" transform="rotate(2 760 420)"/><use href="#curve" transform="rotate(3 760 420)"/><use href="#curve" transform="rotate(4 760 420)"/></g></defs>
+<rect width="1400" height="800" fill="url(#dots)" opacity=".54"/>
+<g stroke="url(#ink)" opacity=".48" stroke-width="1.1">
+<use href="#rows" transform="rotate(-10 760 420)"/><use href="#rows" transform="rotate(-5 760 420)"/><use href="#rows"/><use href="#rows" transform="rotate(5 760 420)"/><use href="#rows" transform="rotate(10 760 420)"/><use href="#rows" transform="rotate(15 760 420)"/><use href="#rows" transform="rotate(20 760 420)"/><use href="#rows" transform="rotate(25 760 420)"/><use href="#rows" transform="rotate(30 760 420)"/><use href="#rows" transform="rotate(35 760 420)"/>
+</g></svg>

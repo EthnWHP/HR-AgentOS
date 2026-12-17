@@ -1,0 +1,42 @@
+{
+  "name": "hr-workbench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:demo": "vite --config demo/vite.config.ts",
+    "build": "vue-tsc --noEmit && vite build",
+    "build:demo": "vue-tsc -p demo/tsconfig.json && vite build --config demo/vite.config.ts",
+    "test": "vitest run",
+    "test:demo": "node demo/verify.mjs",
+    "coverage": "vitest run --coverage",
+    "e2e": "playwright test",
+    "lint": "eslint src tests e2e demo && prettier --check src tests e2e demo",
+    "format": "prettier --write src tests e2e demo"
+  },
+  "dependencies": {
+    "vue": "^3.5.17",
+    "vue-router": "^4.5.1",
+    "pinia": "^3.0.3",
+    "lucide-vue-next": "^0.525.0",
+    "markdown-it": "^14.1.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.0",
+    "vite": "^7.0.4",
+    "typescript": "~5.9.2",
+    "vue-tsc": "^3.0.3",
+    "@types/node": "^22",
+    "@types/markdown-it": "^14",
+    "vitest": "^3.2.4",
+    "@vitest/coverage-v8": "^3.2.4",
+    "jsdom": "^26.1.0",
+    "@vue/test-utils": "^2.4.6",
+    "@playwright/test": "^1.55.0",
+    "eslint": "^9.30.1",
+    "eslint-plugin-vue": "^10.2.0",
+    "typescript-eslint": "^8.37.0",
+    "prettier": "^3.6.2"
+  }
+}

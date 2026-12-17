@@ -1,0 +1,229 @@
+{
+  "mode": "live",
+  "notes": [],
+  "risks": [
+    "部分分析结论依赖抽样核查或缺少对照组，需进一步核实证据充分性"
+  ],
+  "summary": "候选人能围绕指标口径、数据清洗、归因分析和实验设计给出较完整的回答，常说明处理步骤与结果边界；表达总体清晰，但部分回答细节较多、略显重复。",
+  "qa_pairs": [
+    {
+      "note": "说明复购率口径分歧及统一看板做法",
+      "index": 1,
+      "answer": "我从 2022 年到 2026 年负责门店经营分析，做过复购率指标。以前店长把月内买过两次的会员都算成复购，运营同事看的是新客三十天内有没有再来，月会上两边的数字总是对不上。我约双方一起过了十笔订单，确认运营要判断首单优惠能不能带来第二次消费，就把新客三十天复购率单独放到了销售看板上。",
+      "verdict": "切题",
+      "followup": "surface",
+      "question": "林清禾，你在样例零售公司做了四年数据分析。请介绍一个你负责的经营指标，当时要解决什么业务问题？",
+      "substance": "action",
+      "answer_turns": [
+        2
+      ],
+      "answer_speaker": "林清禾",
+      "question_turns": [
+        1
+      ]
+    },
+    {
+      "note": "给出分子分母、跨店归属及24%示例",
+      "index": 2,
+      "answer": "分母是首笔有效订单在统计期内，而且已经观察满三十天的去重会员数。分子是其中在首单之后三十天内再次完成有效消费的人数。我们按全渠道会员编号识别顾客，复购可以发生在任意门店，业绩归回首单门店。比如四月有一千位新客，其中两百四十人在窗口内再次消费，这批人的复购率就是百分之二十四。",
+      "verdict": "切题",
+      "followup": "surface",
+      "question": "你刚才说的是新客三十天复购率。分子和分母具体怎么算，跨门店购买怎么处理？",
+      "substance": "data",
+      "answer_turns": [
+        4
+      ],
+      "answer_speaker": "林清禾",
+      "question_turns": [
+        3
+      ]
+    },
+    {
+      "note": "先汇总退款再关联，并用ROW_NUMBER取首单",
+      "index": 3,
+      "answer": "我先在退款明细里筛出退款成功的流水，按订单编号汇总退款金额，再左连接订单表，保留净支付大于零的订单。然后按会员编号分区，用支付时间和订单编号排序，通过 ROW_NUMBER 找首单。我用三笔部分退款的订单做过回放，其中一笔支付一百元，分别退了十元和二十元，汇总后净额是七十元，关联结果也只有一行。",
+      "verdict": "切题",
+      "followup": "surface",
+      "question": "如果订单表和退款明细表是一对多，直接关联会把首单金额算重。你在 SQL 里如何避免这个问题？",
+      "substance": "action",
+      "answer_turns": [
+        6
+      ],
+      "answer_speaker": "林清禾",
+      "question_turns": [
+        5
+      ]
+    },
+    {
+      "note": "承认拆单误判，抽样20组中12组为拆单",
+      "index": 4,
+      "answer": "会，第一版就碰到过这种误判。我用 Python 取出同一会员五分钟内的连续订单，请店长对照小票核查。抽样的二十组里有十二组是拆单，另外八组是顾客临时加购。后来我们优先按原始收银流水号合并拆单，流水号缺失的记录放入异常清单，由门店确认，没直接丢掉所有短间隔订单。",
+      "verdict": "切题",
+      "followup": "none",
+      "question": "如果同一个顾客结账时拆成两张订单，你刚才的做法会把第二张算成复购吗？",
+      "substance": "data",
+      "answer_turns": [
+        8
+      ],
+      "answer_speaker": "林清禾",
+      "question_turns": [
+        7
+      ]
+    },
+    {
+      "note": "对齐口径后测算结构变化解释1.5个百分点",
+      "index": 5,
+      "answer": "我先把活动周和前一周的含税口径、退款截止时间对齐，再检查成本有没有延迟入账。确认数据完整后，看到整体毛利率从百分之三十降到百分之二十六。我把活动周各品类的销售额占比乘以前一周各自的毛利率，算出的模拟值是百分之二十八点五。这样四个百分点的降幅里，品类占比变化可以解释一点五个百分点。",
+      "verdict": "切题",
+      "followup": "surface",
+      "question": "简历里还提到促销期间毛利率下降。你先看了哪些数据，怎么区分品类结构变化和价格变化的影响？",
+      "substance": "data",
+      "answer_turns": [
+        10
+      ],
+      "answer_speaker": "林清禾",
+      "question_turns": [
+        9
+      ]
+    },
+    {
+      "note": "指出成本与组合影响，给出两款降价6元和9元",
+      "index": 6,
+      "answer": "不能，成本和品类内部的商品组合也会改变毛利率。我按商品编号把两周都有销量的商品单独拿出来，用相同销量权重对比成交单价和进货成本。两款主推商品的成本没变，券后成交价分别降低了六元和九元。运营同事核对了发券记录，确认这两款商品叠加了两类优惠。新上架商品缺少对照组，我在报表里单列了它们的销售占比。",
+      "verdict": "切题",
+      "followup": "surface",
+      "question": "剩下的二点五个百分点就能全部归因于降价吗？你拿到了什么额外证据？",
+      "substance": "data",
+      "answer_turns": [
+        12
+      ],
+      "answer_speaker": "林清禾",
+      "question_turns": [
+        11
+      ]
+    },
+    {
+      "note": "取消叠加券后试点店日均毛利增5%，承认无对照",
+      "index": 7,
+      "answer": "运营取消了部分优惠券叠加，我负责跟踪接下来七天的成交量、毛利额和退款率。试点店的日均毛利额增加了百分之五，但同期附近商场也在做活动。我当时没有安排对照门店，所以只能确认调整后观察到了变化，还不能把这百分之五都算成策略收益。",
+      "verdict": "切题",
+      "followup": "surface",
+      "question": "这些分析后来推动了什么调整？你如何判断调整有没有效果？",
+      "substance": "data",
+      "answer_turns": [
+        14
+      ],
+      "answer_speaker": "林清禾",
+      "question_turns": [
+        13
+      ]
+    },
+    {
+      "note": "提出门店配对随机分组、双周末及主指标设计",
+      "index": 8,
+      "answer": "我会先按客流和历史毛利率给门店配对，每对随机选一家执行新规则，另一家保留原规则。实验前和运营约定以每店每天的毛利额作为主指标，同时观察成交量和退款率，持续两个完整周末。分析时比较两组在调整前后的变化差异，并把缺货天数和异常闭店情况列出来，和运营共同判断要不要扩大试点。",
+      "verdict": "切题",
+      "followup": "none",
+      "question": "如果再做一次，你会如何改进这次验证？",
+      "substance": "action",
+      "answer_turns": [
+        16
+      ],
+      "answer_speaker": "林清禾",
+      "question_turns": [
+        15
+      ]
+    }
+  ],
+  "execution": {
+    "note": "在 8 组可判断的问答中，面试官深入追问了 0 组。",
+    "deep_count": 0,
+    "sufficient": true,
+    "depth_level": "一般",
+    "depth_score": 1.5,
+    "followup_rate": 0.75,
+    "followup_count": 6,
+    "question_count": 8
+  },
+  "strengths": [
+    "能明确指标分子分母、统计窗口和跨门店归属规则",
+    "能说明数据关联、拆单识别及异常处理过程",
+    "对归因和效果验证的局限有明确说明"
+  ],
+  "confidence": "中",
+  "dimensions": [
+    {
+      "max": 4,
+      "name": "问答一致性",
+      "score": 3,
+      "manual": true,
+      "reason": "8 组问答，部分切题按半组计算，正面回应占比 100.0%。",
+      "status": "scored",
+      "derived": true,
+      "ai_score": 4,
+      "evidence": null
+    },
+    {
+      "max": 4,
+      "name": "事实信息量",
+      "score": 3,
+      "manual": false,
+      "reason": "剔除未作答后，8 组回答的事实层级均值为 3.25。",
+      "status": "scored",
+      "derived": true,
+      "ai_score": null,
+      "evidence": null
+    },
+    {
+      "max": 4,
+      "name": "逻辑条理性",
+      "score": 3,
+      "manual": false,
+      "reason": "多数回答按背景、处理步骤和结果展开，能说明问题来源、分析动作及结论边界，因果链基本完整。",
+      "status": "scored",
+      "derived": false,
+      "ai_score": null,
+      "evidence": "我先把活动周和前一周的含税口径、退款截止时间对齐，再检查成本有没有延迟入账。"
+    },
+    {
+      "max": 4,
+      "name": "表达组织能力",
+      "score": 3,
+      "manual": false,
+      "reason": "指标定义、计算步骤和案例说明较清楚，整体结构明确，个别回答略有重复但要点可抓取。",
+      "status": "scored",
+      "derived": false,
+      "ai_score": null,
+      "evidence": "分母是首笔有效订单在统计期内，而且已经观察满三十天的去重会员数。"
+    }
+  ],
+  "score_basis": "问答一致性 35%、事实信息量 35%、逻辑条理性 15%、表达组织能力 15%。仅按可评分维度折算百分制。",
+  "total_score": 75,
+  "insufficient": false,
+  "risk_signals": [],
+  "rule_version": "v1.1",
+  "prompt_version": "interview-text-v2",
+  "recommendation": "推荐",
+  "manual_override": {
+    "count": 1,
+    "history": [
+      {
+        "at": "2026-12-15T08:11:19.666001+00:00",
+        "note": "合成复核测试，核对复购率与跨店归属两轮回答，验证调整一档后可追溯原值。",
+        "changes": [
+          {
+            "name": "问答一致性",
+            "ai_score": 4,
+            "before_score": 4,
+            "manual_score": 3,
+            "before_status": "scored"
+          }
+        ],
+        "total_after": 75,
+        "total_before": 83.8,
+        "recommendation": null
+      }
+    ],
+    "original_total_score": 83.8
+  }
+}

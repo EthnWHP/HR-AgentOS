@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>HR-AgentOS · 产品导览</title>
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="stylesheet" href="slides.css" />
+    <script defer src="slides.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="home" href="../index.html"><img src="assets/mark.svg" alt="" />HR-AgentOS</a>
+      <div>
+        <button id="toc">目录</button><button id="talk">说明</button>
+        <a class="download" href="../HR-AgentOS.pdf" download>下载 PDF</a><button id="full">全屏</button>
+        <a class="try" href="../demo/index.html#/dashboard">体验产品 ↗</a>
+      </div>
+    </header>
+    <main aria-label="产品导览">
+      <section class="dark cover" data-title="HR-AgentOS">
+        <div class="split">
+          <div>
+            <div class="cap">PRODUCT GUIDE</div>
+            <h1>HR-Agent<span>OS</span></h1>
+            <h2>人力资源 AI 工作台</h2>
+            <p>从一句招聘需求，到一份可复核的面试报告。</p>
+            <div class="tagline">智能招聘　/　面试复核 · 制度问答 · 培训考试</div>
+          </div>
+          <figure data-image="tour-dashboard" data-caption="交互演示 · 合成数据概览"></figure>
+        </div>
+        <aside>
+          从一份数据分析师的招聘需求开始，依次查看岗位、简历评价和面试记录。需要核实制度时，可从知识助理查看回答所引用的资料。
+        </aside>
+      </section>
+      <section>
+        <h2>一个岗位，三份能回查的记录</h2>
+        <p>上海 · 数据分析师 · 20K–30K　／　界面截图来自工作台演示版，使用同一组模拟数据。</p>
+        <div class="triptych">
+          <article>
+            <label>01 　岗位标准</label><strong>100 <small>分制</small></strong>
+            <h3>先说清岗位看重什么</h3>
+            <p>把 SQL 与 Python 的要求写成可核对的评分标准，启用 v1。</p>
+          </article>
+          <article>
+            <label>02 　简历评价</label><strong>94 <small>分</small></strong>
+            <h3>分数旁边有理由</h3>
+            <p>技能和经验获得满分，教育信息仍需核实。由 HR 决定是否面试。</p>
+          </article>
+          <article>
+            <label>03 　面试报告</label><strong>8 <small>组问答</small></strong>
+            <h3>判断可以追到原话</h3>
+            <p>面试官能核对问题和回答，修改分档时需写下理由。</p>
+          </article>
+        </div>
+        <div class="callout">岗位标准、简历匹配度和面试表现分别保存。两次评分回答不同的问题。</div>
+        <aside>
+          100 是岗位标准的满分，94 是样例简历的匹配分数，8 是逐字稿中的有效问答组数。三项指标分别描述岗位标准、简历和面试材料，不能相加作为录用依据。
+        </aside>
+      </section>
+      <section>
+        <h2>招聘流程的三个交接点</h2>
+        <p>设计从信息容易丢失的地方开始。每一步都要明确谁来确认、下一步能看到什么。</p>
+        <div class="matrix">
+          <div><label>交接点</label><label>容易丢失的信息</label><label>工作台保留的记录</label></div>
+          <div>
+            <h3>需求 → 岗位</h3>
+            <p>口头需求遗漏薪资，生成内容却可能默认了一个值。</p>
+            <p>把缺失字段放回确认卡。填完后仍需点击确认。</p>
+          </div>
+          <div>
+            <h3>岗位 → 筛选</h3>
+            <p>岗位标准发生变化，历史分数难以复核。</p>
+            <p>保留评价所用的标准版本、分项理由和简历原文。</p>
+          </div>
+          <div>
+            <h3>筛选 → 面试</h3>
+            <p>简历里的项目描述可能影响面试官对实际回答的判断。</p>
+            <p>将面试问答和简历评价分开。每项判断可回看证据。</p>
+          </div>
+        </div>
+        <aside>
+          调整岗位标准后，可打开历史评价核对当时的版本和评分依据。转到面试报告后，逐题核对候选人的回答，避免把简历描述当作面试证据。
+        </aside>
+      </section>
+      <section class="dark">
+        <h2>让 HR 保留三次决定权</h2>
+        <p>把人工确认放在会改变业务记录、影响候选人或触发外部动作的位置。</p>
+        <div class="triptych">
+          <article>
+            <strong>01</strong>
+            <h3>生成之前</h3>
+            <p>模型负责识别缺失字段。HR 核对需求，确认后才创建岗位和标准。</p>
+          </article>
+          <article>
+            <strong>02</strong>
+            <h3>推进之前</h3>
+            <p>模型给出分项评价。HR 查看简历原文，决定是否进入面试。</p>
+          </article>
+          <article>
+            <strong>03</strong>
+            <h3>对外发送之前</h3>
+            <p>先保存面试邀请草稿。具备发送授权的用户核对收件人与正文后单独确认。</p>
+          </article>
+        </div>
+        <div class="callout">证据不足时保留「待定」。公开演示中的邮件和会议均不会对外发出。</div>
+        <aside>
+          提交前可以修改草稿。点击确认时，系统再次检查操作对象和访问权限。发信需要独立授权和单独确认。
+        </aside>
+      </section>
+      <section>
+        <h2>同一份业务记录，可以从两个入口回到现场</h2>
+        <p>助手负责把任务带到合适的位置。业务页让 HR 查找历史、对比原文和继续处理。</p>
+        <div class="stack">
+          <div><label>入口</label><b>HR Agent · 对话与确认卡</b><b>工作台 · 业务页面与待办</b></div>
+          <div><label>招聘</label><b>岗位与标准</b><b>简历评价</b><b>面试计划</b><b>执行与复核</b></div>
+          <div>
+            <label>知识与培训</label><b>文档分块</b><b>制度问答</b><b>出题与答题</b><b>成绩复算</b>
+          </div>
+          <div><label>运营</label><b>招聘邮箱与草稿</b><b>个人趋势、漏斗与导出</b></div>
+        </div>
+        <div class="callout">
+          本地工作台按账号管理数据，所有登录用户使用相同业务入口。企业角色分级仍待建设。
+        </div>
+        <aside>
+          助手创建的岗位可以在岗位管理中打开。制度问答和试卷生成可使用同一份已完成索引的文档。看板只统计当前账号的业务记录。
+        </aside>
+      </section>
+      <section>
+        <h2>少了薪资，助手先停下来</h2>
+        <div class="split">
+          <div>
+            <label>智能招聘　/　01</label>
+            <blockquote>“上海招数据分析师，本科，3 年经验，会 SQL 和 Python。”</blockquote>
+            <h3>补齐 20K–30K</h3>
+            <p>输入后，刷新仍能找到待确认卡片。回复文字「确认」不会创建岗位。</p>
+            <h3>点确认，才开始执行</h3>
+            <p>完成后返回已保存的岗位和标准。旧卡片重复提交会提示已处理。</p>
+          </div>
+          <figure data-image="agent" data-caption="HR Agent · 缺薪资的确认卡"></figure>
+        </div>
+        <aside>
+          在确认卡中补齐薪资，保存后刷新可继续处理。只有点击卡片上的确认按钮才会提交任务，在聊天框输入“确认”不会触发执行。
+        </aside>
+      </section>
+      <section>
+        <h2>把“熟练掌握 SQL”写成可检查的标准</h2>
+        <div class="split">
+          <div>
+            <label>智能招聘　/　02</label>
+            <h3>给技能项分配 40 分</h3>
+            <p>本例要求同时使用 SQL 和 Python。只有技能列表时，还需要核查项目里的使用证据。</p>
+            <h3>保存前检查总分</h3>
+            <p>技能 40、工作经验 30、教育 15、项目 15。四项合计 100 分。</p>
+            <h3>更新时生成新版本</h3>
+            <p>历史评价保留原有依据，方便回看当时的要求。</p>
+          </div>
+          <figure data-image="rubric" data-caption="岗位管理 · 评分规则与版本"></figure>
+        </div>
+        <aside>
+          岗位评分标准可按实际要求修改。每个分档都应有可核对的依据，例如简历中是否描述了用 SQL 处理业务问题的具体场景。
+        </aside>
+      </section>
+      <section>
+        <h2>简历得到 94 分，哪些信息还要追问？</h2>
+        <p>先读分项理由，再决定是否面试。下面是数据分析师岗位的合成简历评价。</p>
+        <div class="split scores">
+          <div>
+            <strong>94<span> / 100</span></strong>
+            <h3>人工决定　→　进入面试</h3>
+            <p>面试重点放在复购率分母、跨店归属和项目结果上。</p>
+          </div>
+          <div class="bars">
+            <div>
+              <b>技能　40 / 40</b><i style="--w: 100%"></i>
+              <p>用 SQL 窗口函数计算复购率，用 Python 检查重复订单。</p>
+            </div>
+            <div>
+              <b>工作经验　30 / 30</b><i style="--w: 100%"></i>
+              <p>经历覆盖指标体系、异常分析和报表生成。</p>
+            </div>
+            <div>
+              <b>教育　10 / 15</b><i style="--w: 66.67%"></i>
+              <p>有本科学历信息，专业等细节仍需核实。</p>
+            </div>
+            <div>
+              <b>项目　14 / 15</b><i style="--w: 93.33%"></i>
+              <p>能说明异常拆解步骤，缺少量化成果。</p>
+            </div>
+          </div>
+        </div>
+        <aside>
+          样例扣掉的 6 分涉及教育信息和项目成效。教育信息可通过补充材料核实，项目成效可加入面试提纲。是否进入面试由 HR 决定。
+        </aside>
+      </section>
+      <section>
+        <h2>面试排期、录音和逐字稿分别确认</h2>
+        <div class="split">
+          <div>
+            <label>智能面试　/　01</label>
+            <h3>先约时间</h3>
+            <p>默认保存本地排期。授权后可单独创建腾讯会议，同步、改期或取消。</p>
+            <h3>核对转写草稿</h3>
+            <p>在获得同意后上传录音，调用语音转写。重点核对说话人、业务术语和数字。</p>
+            <h3>保留文字入口</h3>
+            <p>演示版使用合成逐字稿，不打开麦克风，也不上传音视频。</p>
+          </div>
+          <figure data-image="asr" data-caption="语音转写 · 人工核对后再分析"></figure>
+        </div>
+        <aside>
+          会议、录音和评价是三个独立动作。平台不会默认打开录制。语音识别可能把数字或说话人判错，所以先展示草稿。正式使用还需要确认采集授权、上传范围及服务费用。
+        </aside>
+      </section>
+      <section>
+        <h2>一次模拟复核，让面试总分从 83.8 变成 75</h2>
+        <div class="split">
+          <div>
+            <label>智能面试　/　02</label>
+            <div class="big">83.8 <em>→</em> 75</div>
+            <p>
+              8 组问答中，复核人员回看了复购率与跨店归属的回答。为验证改分留痕，将问答一致性从 4 档改为 3
+              档。
+            </p>
+            <h3>为什么相差 8.8 分？</h3>
+            <p>该维度占 35%，满档为 4。降一档少 8.75 分，原始 83.75 重新计算后为 75。</p>
+            <p class="fine">原判、修改理由和两次分数都能回读。</p>
+          </div>
+          <figure data-image="review" data-caption="面试报告 · 修订结果及历史记录"></figure>
+        </div>
+        <aside>
+          原分档为 4、3、3、3，权重为 35%、35%、15%、15%。第一项调为 3 后，总分从 83.8 变为 75。系统按分项重新计算，并保存原判和修订理由。
+        </aside>
+      </section>
+      <section>
+        <h2>员工手册上传后，先确认能检索到哪一段</h2>
+        <div class="split">
+          <div>
+            <label>企业知识　/　01</label>
+            <h3>保留条款上下文</h3>
+            <p>按章节检查预览，转正条件和所需材料应能定位到同一条款。</p>
+            <h3>把入库和召回分开检查</h3>
+            <p>先确认文档处理完成，再在检索测试中核对返回的候选片段。</p>
+            <h3>保护知识库边界</h3>
+            <p>限定可访问范围。检索后再次检查可见性，再组织回答。</p>
+          </div>
+          <figure data-image="chunks" data-caption="文档与知识库 · 合成员工手册分块"></figure>
+        </div>
+        <aside>
+          遇到问答错误时，可以先排查文档是否成功解析，再看分块和候选召回。如果依据根本没进候选集，只调整回答提示词很难解决问题。
+        </aside>
+      </section>
+      <section>
+        <h2>转正申请由谁审批？点开引用就能核对</h2>
+        <div class="split">
+          <div>
+            <label>企业知识　/　02</label>
+            <blockquote>“试用期转正申请需要提前多久提交，最终由谁审批？”</blockquote>
+            <p>合成手册第二章要求提前七个工作日提交。部门负责人最终审批，人事部门核对和归档。</p>
+            <h3>继续追问材料</h3>
+            <p>需要工作总结和目标完成清单。再问手册没写的津贴，界面应显示未使用知识库，不附虚构引文。</p>
+          </div>
+          <figure data-image="answer" data-caption="制度问答 · 回答与可展开的原文"></figure>
+        </div>
+        <aside>
+          先问转正时间与审批人，再追问“那要附什么材料”。然后询问手册未规定的潜水装备津贴，检查回答能否区分已有制度和缺少依据的事项。
+        </aside>
+      </section>
+      <section>
+        <h2>用同一份手册，检查新人是否掌握制度</h2>
+        <div class="split">
+          <div>
+            <label>智能培训</label>
+            <h3>选材与出卷</h3>
+            <p>指定手册、考点和题型。HR 预览题干、选项、答案、解析及总分，编辑后保存。</p>
+            <h3>模拟答题</h3>
+            <p>通过分享入口答题，检查客观题和简答题的评分结果。</p>
+            <h3>核对成绩</h3>
+            <p>从成绩页查到逐题明细，再通过导出文件复算总分。</p>
+          </div>
+          <figure data-image="grade" data-caption="成绩管理 · 按题核对分数和解析"></figure>
+        </div>
+        <aside>
+          培训和问答复用了文档，但验收标准不同。问答关注引用是否支持结论，试卷还需要检查题型、答案和分值是否一致。流程跑通无法推断自由文本判卷的准确率。
+        </aside>
+      </section>
+      <section>
+        <h2>把遗漏的招聘动作带回工作台</h2>
+        <div class="split">
+          <div>
+            <label>邮箱与运营</label>
+            <h3>从邮箱接收简历</h3>
+            <p>查看 IMAP 抓取记录、重复附件与评价结果，待复核的简历进入人工处理。</p>
+            <h3>写完草稿，再决定是否发出</h3>
+            <p>
+              收件授权和发件授权分开。演示中只模拟提交。此前在本地 TLS
+              信箱验证了协议交互，未验证公网送达。
+            </p>
+            <h3>从漏斗回到待办</h3>
+            <p>按 7、30 或 90 天查看个人趋势，打开待办继续处理。漏斗按简历评价去重。</p>
+          </div>
+          <figure data-image="mail" data-caption="邮件 Skill · 待核对的面试邀请草稿"></figure>
+        </div>
+        <aside>
+          一份简历可能对应多场面试。统计时需要规定分母，避免把重复面试算成多名候选人。邮件同样要区分服务端接受提交和最终送达，测试邮箱能验证的是前一项。
+        </aside>
+      </section>
+      <section>
+        <h2>界面、业务编排与模型各自负责什么</h2>
+        <p>本地全栈模式。后端控制业务流程，外部模型与会议、邮件服务分别配置。</p>
+        <div class="stack architecture">
+          <div><label>交互层</label><b>Vue 3 + TypeScript　·　业务表单、确认卡与引用展开</b></div>
+          <div>
+            <label>应用层</label><b>FastAPI　·　身份与参数校验</b><b>业务服务　·　状态与持久化</b>
+          </div>
+          <div><label>任务编排</label><b>LangGraph　·　中断与恢复</b><b>Dify　·　招聘模型任务</b></div>
+          <div>
+            <label>按场景接入</label><b>Qwen 检索与生成</b><b>DashScope 转写</b><b>腾讯会议、邮件</b>
+          </div>
+          <div>
+            <label>数据层</label><b>PostgreSQL　·　业务记录与任务状态</b><b>pgvector　·　文档向量</b>
+          </div>
+        </div>
+        <aside>
+          工作台采用前后端分离方式。前端提交业务意图，FastAPI 校验账号与记录归属，LangGraph
+          负责可暂停的对话任务，Dify
+          处理招聘模型任务。知识问答有自己的检索链路。公开体验版只使用本地样本。
+        </aside>
+      </section>
+      <section>
+        <h2>对话可以暂停，待确认的任务不能丢</h2>
+        <p>例子：创建数据分析师岗位。LangGraph 保存检查点，用户可以刷新后再补齐薪资。</p>
+        <div class="flow">
+          <div>识别意图<small>规则优先</small></div>
+          <div>准备任务<small>核对字段</small></div>
+          <div class="highlight">等待确认<small>保存检查点</small></div>
+          <div>恢复执行<small>复查权限</small></div>
+          <div>返回记录<small>业务页回读</small></div>
+        </div>
+        <div class="duo">
+          <article>
+            <h3>什么交给模型？</h3>
+            <p>明确指令由规则处理。其余请求按需从限定意图中分类，减少自由生成动作带来的不确定性。</p>
+          </article>
+          <article>
+            <h3>什么留给业务代码？</h3>
+            <p>确定操作对象、执行权限和提交时机。邮件草稿只接受明确指令，发送还需单独确认。</p>
+          </article>
+        </div>
+        <aside>
+          输入“筛选刚才那个岗位的简历”时，系统从会话关联记录中查找岗位。目标不明确时需要重新选择。模型分类只决定处理分支，保存前还要核对目标和权限。
+        </aside>
+      </section>
+      <section>
+        <h2>检索负责找候选，核验负责决定能否引用</h2>
+        <p>追问“那需要附什么材料”时，先结合上一轮恢复问题，再在用户可见的文档中检索。</p>
+        <div class="flow">
+          <div>上下文改写<small>明确问的是转正</small></div>
+          <div>双路召回<small>向量 + 词法</small></div>
+          <div>融合去重<small>可选重排</small></div>
+          <div class="highlight">核验原文<small>复查访问范围</small></div>
+          <div>流式回答<small>保存引用快照</small></div>
+        </div>
+        <div class="duo">
+          <article>
+            <h3>有依据　/　转正附什么？</h3>
+            <p>找到手册第二章，引用支持工作总结和目标完成清单。点击编号即可回到依据。</p>
+          </article>
+          <article>
+            <h3>无依据　/　潜水装备津贴？</h3>
+            <p>即使候选排在第一，也可能与问题无关。没有原文支持时不给制度引用。</p>
+          </article>
+        </div>
+        <aside>
+          检索评测分两步。先核对候选集是否包含正确材料，再核对引用是否能支持答案。两项分开统计，有助于判断问题出在召回、排序还是选段。
+        </aside>
+      </section>
+      <section>
+        <h2>重排改善了首位命中，最终引用保持一致</h2>
+        <p>
+          2026.12.15　／　相同的 10 个合成问题，分别关闭、开启 Qwen 重排各一次。9 问有依据，1 问无依据。
+        </p>
+        <div class="experiment">
+          <article>
+            <label>首位命中</label><strong>8/9 → 9/9</strong>
+            <div class="indicator" style="--before: 88.89%"></div>
+            <p>MRR　0.9444 → 1.0000</p>
+          </article>
+          <article>
+            <label>最终引用完全匹配</label><strong>9/9 → 9/9</strong>
+            <div class="indicator" style="--before: 100%"></div>
+            <p>无依据题均未引用</p>
+          </article>
+          <article>
+            <label>平均问答至回读</label><strong>5.56 → 5.63 s</strong>
+            <div class="indicator" style="--before: 98.84%"></div>
+            <p>含生成、保存和回读</p>
+          </article>
+          <article>
+            <label>估算成本 · 10 问</label><strong>¥0.123 → 0.125</strong>
+            <div class="indicator" style="--before: 98.37%"></div>
+            <p>按实验当期标准价估算</p>
+          </article>
+        </div>
+        <div class="duo">
+          <article>
+            <h3>变化发生在年假条款</h3>
+            <p>检索去年的年假截止日时，重排将年假规定提到调休规定之前。两组最终都引用了正确文件。</p>
+          </article>
+          <article>
+            <h3>下一轮要扩大样本</h3>
+            <p>引用集合匹配仅比较文档编号。每问各跑一次，耗时差异还可能受生成长度、缓存和网络影响。</p>
+          </article>
+        </div>
+        <aside>
+          重排改善了一道题的首位排序，两组最终引用一致。重排调用平均用时 234.7 毫秒，两组完整请求的均值相差约 65 毫秒。样本较小，无法据此推断回答准确率或稳定延迟。
+        </aside>
+      </section>
+      <section>
+        <h2>模型漏掉追问标签，报告应该怎么处理？</h2>
+        <div class="split">
+          <div>
+            <label>异常处理　/　面试分析</label>
+            <h3>一次真实的漏标</h3>
+            <p>模型已返回切题与事实标签，却漏掉 8 组追问字段。直接填零会把未知误写成没有追问。</p>
+            <h3>只补缺失的判断</h3>
+            <p>
+              提示词要求逐组填写。其余必要标签齐全时，对缺失序号每批最多补请求一次，仍缺失则保留未知。
+            </p>
+            <h3>材料太短怎么办？</h3>
+            <p>51 字短稿不触发模型评分。页面显示待定，总分留空。</p>
+          </div>
+          <figure data-image="short" data-caption="短稿验收 · 证据不足时不显示总分"></figure>
+        </div>
+        <aside>
+          追问深度单独用于分析面试官表现。若标签缺失，服务只补查缺失项，仍无有效结果时不填零，不影响候选人的总分。
+        </aside>
+      </section>
+      <section class="dark end">
+        <h2>下一步，扩大评测范围与协作能力</h2>
+        <p>
+          当前支持本地部署和按需接入在线服务。后续计划扩展复核样本、检索评测和团队权限。
+        </p>
+        <div class="triptych">
+          <article>
+            <label>01　招聘决策</label>
+            <h3>哪些建议被修改？</h3>
+            <p>积累经过授权的复核样本，区分信息遗漏、判断分歧和标准变化。</p>
+          </article>
+          <article>
+            <label>02　知识评测</label>
+            <h3>换一个制度库还有效吗？</h3>
+            <p>建立独立标注集，按相似条款、跨文档问题和无依据问题分组复测。</p>
+          </article>
+          <article>
+            <label>03　企业使用</label>
+            <h3>谁能看什么数据？</h3>
+            <p>按实际岗位设计权限、数据保留和审计流程，再评估小范围试用。</p>
+          </article>
+        </div>
+        <a class="cta" href="../demo/index.html#/agent">体验一次智能招聘　→</a>
+        <aside>
+          试点前需要明确各岗位的可见范围和资料保留期限。建议分别记录人工复核用时、修改原因、引用支持情况和服务成本，作为部署评估依据。
+        </aside>
+      </section>
+    </main>
+    <footer>
+      <span id="name"></span>
+      <div id="bar"><i></i></div>
+      <button id="prev" aria-label="上一页">←</button><output aria-live="polite"></output
+      ><button id="next" aria-label="下一页">→</button>
+    </footer>
+    <dialog id="panel">
+      <div class="dialogHead"><b></b><button aria-label="关闭">×</button></div>
+      <div class="content"></div>
+    </dialog>
+  </body>
+</html>

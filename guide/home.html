@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>HR-AgentOS · 人力资源 AI 工作台</title>
+    <link rel="icon" href="guide/assets/mark.svg" />
+    <link rel="stylesheet" href="guide/home.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="#"
+          ><img src="guide/assets/mark.svg" alt="" />HR-Agent<span>OS</span></a
+        >
+        <nav>
+          <a href="#journeys">业务体验</a><a href="#study">评测实验</a
+          ><a href="guide/index.html#15">技术架构</a>
+        </nav>
+        <a class="pdf" href="HR-AgentOS.pdf" download
+          ><svg viewBox="0 0 24 24" width="17" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5" /></svg
+          >导览 PDF</a
+        >
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <div class="intro">
+            <small>HR WORKSPACE <i></i> 招聘 · 知识 · 培训</small>
+            <h1>HR-Agent<span>OS</span></h1>
+            <h2>人力资源 AI 工作台</h2>
+            <p>从一句招聘需求，到一份可复核的面试报告。<br />让 HR 看清模型的依据，掌握每一次决定。</p>
+            <div class="actions">
+              <a class="primary" href="demo/index.html#/dashboard">体验产品 <b>→</b></a
+              ><a class="secondary" href="guide/index.html">产品导览 <span>↗</span></a>
+            </div>
+            <div class="hint">免登录 · 仅模拟数据 · 请勿填写真实资料</div>
+          </div>
+          <a class="product" href="guide/index.html#10" aria-label="查看面试修订案例">
+            <div class="frame">
+              <img src="guide/assets/tour-dashboard.png" alt="HR 工作台中的合成招聘趋势和面试漏斗" />
+            </div>
+            <div class="review">
+              <div class="spark">
+                <svg
+                  viewBox="0 0 32 32"
+                  width="27"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                >
+                  <path d="M25 15V8l-6-5H7v25h9M18 4v6h6M11 14h8m-8 5h4m4 5 3 3 7-8" />
+                </svg>
+              </div>
+              <div>
+                <label>面试复核记录</label><strong>83.8 <em>→</em> 75</strong>
+              </div>
+              <span>查看案例 ↗</span>
+            </div></a
+          >
+        </div>
+      </section>
+      <section class="wrap scenarios" id="journeys">
+        <small>01&nbsp; / &nbsp;PRODUCT TOUR</small>
+        <h2>四条业务路线</h2>
+        <div class="grid">
+          <a href="demo/index.html#/agent"
+            ><svg viewBox="0 0 24 24">
+              <path d="M4 20v-1a6 6 0 0 1 9-5m5-1v6m-3-3h6" />
+              <circle cx="10" cy="7" r="4" />
+            </svg>
+            <h3>智能招聘</h3>
+            <p>补齐岗位需求，核对评分标准，决定是否进入面试。</p>
+            <span>开始招聘 →</span></a
+          >
+          <a href="demo/index.html#/recruitment/interviews"
+            ><svg viewBox="0 0 24 24"><path d="M3 10v4m4-9v14m5-17v20m5-16v12m4-8v4" /></svg>
+            <h3>面试复核</h3>
+            <p>核对逐字稿和逐题证据，修改一项有争议的评分。</p>
+            <span>查看证据 →</span></a
+          >
+          <a href="demo/index.html#/knowledge/ask"
+            ><svg viewBox="0 0 24 24">
+              <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14" />
+            </svg>
+            <h3>制度问答</h3>
+            <p>追问转正手续，点开引用，再试一次手册没写的问题。</p>
+            <span>核对原文 →</span></a
+          >
+          <a href="demo/index.html#/exams/new"
+            ><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 12v5q6 5 12 0v-5m4-3v7" /></svg>
+            <h3>培训与运营</h3>
+            <p>用入职手册生成试题，模拟答题，查看成绩和运营看板。</p>
+            <span>体验培训 →</span></a
+          >
+        </div>
+      </section>
+      <section id="study">
+        <div class="wrap study">
+          <div>
+            <small>02&nbsp; / &nbsp;RETRIEVAL EXPERIMENT</small>
+            <h2>重排让哪条制度排到了前面？</h2>
+            <p>
+              问“去年年假最迟何时休完”时，重排把年假条款移到调休条款之前。两组最终引用都准确，改变的是第一条候选。
+            </p>
+            <a href="guide/index.html#18">阅读实验与局限 →</a>
+          </div>
+          <div class="compare">
+            <div>首位候选命中标注依据</div>
+            <div>关闭重排 <i></i> <b>8 / 9</b></div>
+            <div>开启重排 <i></i> <b>9 / 9</b></div>
+            <p>2026.12.15 · 10 个合成问题，每组各跑一轮。另 1 问无依据。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>HR-AgentOS &nbsp; / &nbsp; 人力资源 AI 工作台 · 演示模式</span
+      ><a href="guide/index.html#20">迭代方向 ↗</a>
+    </footer>
+  </body>
+</html>
