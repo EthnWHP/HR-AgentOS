@@ -34,8 +34,10 @@ def build():
     dest = OUT / "guide"
     dest.mkdir(exist_ok=True)
     pages = ("index.html", "slides.css", "slides.js", "home.css")
+    shutil.copyfile(ROOT / "LICENSE", OUT / "LICENSE.txt")
     files = [
         OUT / "index.html",
+        OUT / "LICENSE.txt",
         OUT / "demo/index.html",
         OUT / "demo/THIRD-PARTY-NOTICES.txt",
     ]

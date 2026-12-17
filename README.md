@@ -3,6 +3,8 @@
 
 # HR-AgentOS · 人力资源 AI 工作台
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 把岗位要求、简历证据、面试评价和制度依据放在同一个工作台。
 
 **[在线体验](https://ethnwhp.github.io/HR-AgentOS/demo/index.html#/dashboard)　·　[快速开始](#快速开始)　·　[产品导览](guide/README.md)　·　[产品需求](docs/product/PRD.md)　·　[技术架构](docs/architecture/04-architecture.md)　·　[评测结果](docs/evaluation/06-rag-evaluation.md)　·　[部署指南](docs/deployment/07-deployment.md)**
@@ -133,4 +135,6 @@ flowchart LR
 
 ## 许可证与第三方组件
 
-HR-AgentOS 暂未采用开源许可证。各第三方组件适用其自身许可。详见[使用说明](NOTICE.md)与[第三方组件声明](THIRD-PARTY-NOTICES.md)。
+HR-AgentOS 采用 [MIT 许可证](LICENSE)，允许使用、修改、再分发和商业使用。分发软件副本或其实质性部分时，请保留版权声明和许可声明。
+
+第三方组件和素材适用各自的许可。详见[授权范围](NOTICE.md#授权范围)和[第三方组件声明](THIRD-PARTY-NOTICES.md)。

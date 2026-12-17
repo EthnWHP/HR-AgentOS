@@ -1,6 +1,6 @@
 # 第三方组件声明
 
-本文件记录第三方组件的许可信息。HR-AgentOS 自身的权利说明见 [NOTICE.md](NOTICE.md)。
+本文件记录第三方组件的许可信息。各组件适用各自的许可条款。HR-AgentOS 的 [MIT 许可证](LICENSE) 不替代这些条款，项目授权范围见 [NOTICE.md](NOTICE.md#授权范围)。
 
 ## 后端直接运行依赖
 
