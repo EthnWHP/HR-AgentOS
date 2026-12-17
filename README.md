@@ -5,7 +5,7 @@
 
 把岗位要求、简历证据、面试评价和制度依据放在同一个工作台。
 
-**[快速开始](#快速开始)　·　[产品导览](guide/README.md)　·　[产品需求](docs/product/PRD.md)　·　[技术架构](docs/architecture/04-architecture.md)　·　[评测结果](docs/evaluation/06-rag-evaluation.md)　·　[部署指南](docs/deployment/07-deployment.md)**
+**[在线体验](https://ethnwhp.github.io/HR-AgentOS/demo/index.html#/dashboard)　·　[快速开始](#快速开始)　·　[产品导览](guide/README.md)　·　[产品需求](docs/product/PRD.md)　·　[技术架构](docs/architecture/04-architecture.md)　·　[评测结果](docs/evaluation/06-rag-evaluation.md)　·　[部署指南](docs/deployment/07-deployment.md)**
 
 Vue 3　·　TypeScript　·　FastAPI　·　LangGraph　·　Dify　·　PostgreSQL　·　pgvector
 </div>
@@ -26,6 +26,12 @@ HR-AgentOS 面向招聘、面试、制度管理和培训场景。HR 可以在对
 | 邮箱与运营 | 抓取简历附件，确认后发送邮件，跟踪待办、招聘漏斗和各环节完成率 |
 
 ## 快速开始
+
+[打开在线工作台](https://ethnwhp.github.io/HR-AgentOS/demo/index.html#/dashboard) · [浏览产品首页与导览](https://ethnwhp.github.io/HR-AgentOS/)
+
+在线演示免登录，全程使用模拟数据。可从「HR Agent」创建一份岗位，也可打开「智能面试」体验改分和回读。请勿输入真实资料。右上角账号菜单可重置演示。
+
+### 本地运行演示
 
 安装 Node.js 22.12 或更高版本，在仓库根目录运行以下命令。
 

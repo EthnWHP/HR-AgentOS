@@ -1,10 +1,9 @@
 // 仅在演示前端验证排期、转写、模拟会议和人工复核。所有测试在独立的浏览器上下文进行。
 import assert from 'node:assert/strict'
 import { chromium, expect } from '@playwright/test'
+import { demoUrl, restrictRequests } from './static-demo.mjs'
 
-const url = new URL(process.env.DEMO_URL ?? 'http://127.0.0.1:4174/', import.meta.url)
-if (url.protocol !== 'file:' && !['127.0.0.1', 'localhost'].includes(url.hostname))
-  throw Error('仅支持本地静态演示')
+const url = demoUrl()
 url.hash = '/recruitment/interviews'
 const browser = await chromium.launch({ channel: process.env.PW_CHANNEL || 'chrome' })
 try {
@@ -21,19 +20,7 @@ try {
     })
     page.on('dialog', (d) => d.accept())
     page.on('pageerror', (e) => errors.push(e.message))
-    await page.route('**/*', (route) => {
-      const request = route.request()
-      const u = new URL(request.url())
-      if (
-        u.origin !== url.origin ||
-        u.pathname.startsWith('/api/') ||
-        ['xhr', 'fetch'].includes(request.resourceType())
-      ) {
-        errors.push(u.pathname)
-        return route.abort()
-      }
-      return route.continue()
-    })
+    await restrictRequests(page, url, errors)
     const button = (name) => page.getByRole('button', { name, exact: true })
     const click = (name) => button(name).click()
     const detail = page.locator('#interview-detail')

@@ -1,10 +1,9 @@
 // 演示构建访问真实 Vue 页面，不连接后端和外部模型。
 import assert from 'node:assert/strict'
 import { chromium, expect } from '@playwright/test'
+import { demoUrl, restrictRequests } from './static-demo.mjs'
 
-const start = new URL(process.env.DEMO_URL ?? 'http://127.0.0.1:4174/', import.meta.url)
-if (start.protocol !== 'file:' && !['localhost', '127.0.0.1'].includes(start.hostname))
-  throw new Error('只验收本机演示页')
+const start = demoUrl()
 start.hash = '/knowledge'
 const browser = await chromium.launch({ channel: process.env.PW_CHANNEL || 'chrome' })
 async function verify(width) {
@@ -12,19 +11,7 @@ async function verify(width) {
   const errors = []
   page.on('pageerror', (err) => errors.push(err.message))
   page.setDefaultTimeout(6000)
-  await page.route('**/*', (route) => {
-    const req = route.request()
-    const u = new URL(req.url())
-    if (
-      u.origin !== start.origin ||
-      u.pathname.startsWith('/api/') ||
-      ['fetch', 'xhr'].includes(req.resourceType())
-    ) {
-      errors.push('意外请求 ' + u.pathname)
-      return route.abort()
-    }
-    return route.continue()
-  })
+  await restrictRequests(page, start, errors)
   const button = (name) => page.getByRole('button', { name, exact: true })
   const draft = page.getByLabel('提问内容')
   const replies = page.locator('article.answer')

@@ -1,6 +1,18 @@
 # HR-AgentOS · 产品导览
 
-打开工作台，进入「HR Agent」，点击「生成 JD 和评分标准」，按回车发送示例。先留空薪资查看校验，再补上 20K-30K 并点击确认。进入「智能招聘 → 智能面试」，即可查看样例候选人的逐题证据。导览第 10 页说明面试改分规则，第 18 页提供检索重排对照数据。
+[打开在线工作台](https://ethnwhp.github.io/HR-AgentOS/demo/index.html#/dashboard)，进入「HR Agent」，点击「生成 JD 和评分标准」，按回车发送示例。先留空薪资查看校验，再补上 20K-30K 并点击确认。进入「智能招聘 → 智能面试」，即可查看样例候选人的逐题证据。导览第 10 页说明面试改分规则，第 18 页提供检索重排对照数据。
+
+## 在线演示
+
+[产品首页](https://ethnwhp.github.io/HR-AgentOS/)和 [20 页导览](https://ethnwhp.github.io/HR-AgentOS/guide/index.html)均可直接浏览。使用演示时请填写虚构资料，浏览器内的操作不会发送真实邮件、创建会议或调用模型。
+
+推送到 `main` 后，[Pages 工作流](../.github/workflows/pages.yml)使用 `--web-only` 构建，仅发布 `showcase/` 的静态页面和资源。在线版不包含 PDF。本地完整构建可导出 PDF。
+
+可在本机安装前端依赖和 Chrome 后运行以下命令，验证线上演示的桌面和手机交互。
+
+```sh
+DEMO_URL=https://ethnwhp.github.io/HR-AgentOS/demo/index.html node frontend/demo/verify.mjs
+```
 
 ## 在本地查看
 

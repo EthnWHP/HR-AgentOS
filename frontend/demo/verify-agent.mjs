@@ -2,11 +2,9 @@
 import assert from 'node:assert/strict'
 import { fileURLToPath } from 'node:url'
 import { chromium, expect } from '@playwright/test'
+import { demoUrl, restrictRequests } from './static-demo.mjs'
 
-const url = new URL(process.env.DEMO_URL ?? 'http://127.0.0.1:4174/', import.meta.url)
-if (url.protocol !== 'file:' && !['localhost', '127.0.0.1'].includes(url.hostname)) {
-  throw new Error('只验收本机演示页')
-}
+const url = demoUrl()
 url.hash = '/agent'
 const sample = fileURLToPath(new URL('../../docs/examples/screening/resume.txt', import.meta.url))
 const browser = await chromium.launch({ channel: process.env.PW_CHANNEL || 'chrome' })
@@ -16,19 +14,7 @@ async function verify(width) {
   page.setDefaultTimeout(7500)
   const errors = []
   page.on('pageerror', (e) => errors.push(e.message))
-  await page.route('**/*', (route) => {
-    const request = route.request()
-    const target = new URL(request.url())
-    if (
-      target.origin !== url.origin ||
-      target.pathname.startsWith('/api/') ||
-      ['fetch', 'xhr'].includes(request.resourceType())
-    ) {
-      errors.push('非静态请求 ' + target.pathname)
-      return route.abort()
-    }
-    return route.continue()
-  })
+  await restrictRequests(page, url, errors)
   const card = page.getByTestId('agent-card')
   const confirm = page.getByTestId('agent-confirm')
   const field = (name) => card.locator('[name="' + name + '"]')

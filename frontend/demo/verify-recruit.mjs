@@ -2,10 +2,9 @@ import { chromium, expect } from '@playwright/test'
 import { fileURLToPath } from 'node:url'
 import { readFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
+import { demoUrl, restrictRequests } from './static-demo.mjs'
 
-const url = new URL(process.env.DEMO_URL || 'http://127.0.0.1:4174/', import.meta.url)
-if (url.protocol !== 'file:' && !['127.0.0.1', 'localhost'].includes(url.hostname))
-  throw new Error('只测试本机演示')
+const url = demoUrl()
 const browser = await chromium.launch({ channel: process.env.PW_CHANNEL || 'chrome' })
 const resume = fileURLToPath(new URL('../../docs/examples/screening/resume.txt', import.meta.url))
 
@@ -14,18 +13,7 @@ async function run(width) {
   const errors = []
   page.on('dialog', (d) => d.accept())
   page.on('pageerror', (e) => errors.push(e.message))
-  await page.route('**/*', (r) => {
-    const target = new URL(r.request().url())
-    if (
-      target.origin !== url.origin ||
-      target.pathname.startsWith('/api/') ||
-      ['xhr', 'fetch'].includes(r.request().resourceType())
-    ) {
-      errors.push(target.pathname)
-      return r.abort()
-    }
-    return r.continue()
-  })
+  await restrictRequests(page, url, errors)
   page.setDefaultTimeout(6000)
   const button = (name) => page.getByRole('button', { name, exact: true })
   const click = async (name) => button(name).click()

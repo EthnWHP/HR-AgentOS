@@ -2,10 +2,9 @@
 import { readFile } from 'node:fs/promises'
 import { chromium, expect } from '@playwright/test'
 import assert from 'node:assert/strict'
+import { demoUrl, restrictRequests } from './static-demo.mjs'
 
-const url = new URL(process.env.DEMO_URL ?? 'http://127.0.0.1:4174/', import.meta.url)
-if (url.protocol !== 'file:' && !['localhost', '127.0.0.1'].includes(url.hostname))
-  throw new Error('只验证本地构建')
+const url = demoUrl()
 url.hash = '/exams'
 const browser = await chromium.launch({ channel: process.env.PW_CHANNEL || 'chrome' })
 
@@ -13,18 +12,7 @@ async function test(width) {
   const ctx = await browser.newContext({ viewport: { width, height: 958 }, serviceWorkers: 'block' })
   const errors = []
   ctx.on('page', (pg) => pg.on('pageerror', (e) => errors.push(e.message)))
-  await ctx.route('**/*', (route) => {
-    const target = new URL(route.request().url())
-    if (
-      target.origin !== url.origin ||
-      target.pathname.startsWith('/api/') ||
-      ['xhr', 'fetch'].includes(route.request().resourceType())
-    ) {
-      errors.push(target.pathname)
-      return route.abort()
-    }
-    return route.continue()
-  })
+  await restrictRequests(ctx, url, errors)
   await ctx.addInitScript(() => {
     Object.defineProperty(navigator, 'clipboard', {
       value: {

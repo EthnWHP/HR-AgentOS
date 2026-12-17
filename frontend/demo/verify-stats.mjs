@@ -1,10 +1,9 @@
 import { chromium, expect } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
+import { demoUrl, restrictRequests } from './static-demo.mjs'
 
-const home = new URL(process.env.DEMO_URL ?? 'http://127.0.0.1:4174/', import.meta.url)
-if (home.protocol !== 'file:' && !['127.0.0.1', 'localhost'].includes(home.hostname))
-  throw new Error('仅测试本地页面')
+const home = demoUrl()
 home.hash = '/dashboard'
 const browser = await chromium.launch({ channel: process.env.PW_CHANNEL || 'chrome' })
 try {
@@ -13,18 +12,7 @@ try {
     page.setDefaultTimeout(7500)
     const errors = []
     page.on('pageerror', (err) => errors.push(err.stack || err.message))
-    await page.route('**/*', (r) => {
-      const target = new URL(r.request().url())
-      if (
-        target.origin !== home.origin ||
-        target.pathname.startsWith('/api/') ||
-        ['xhr', 'fetch'].includes(r.request().resourceType())
-      ) {
-        errors.push(target.pathname)
-        return r.abort()
-      }
-      return r.continue()
-    })
+    await restrictRequests(page, home, errors)
     const byId = (name) => page.getByTestId(name)
     const button = (name) => page.getByRole('button', { name, exact: true })
     const input = byId('intent-input')

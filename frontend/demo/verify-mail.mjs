@@ -1,10 +1,9 @@
-// 只验证本机静态演示，使用合成邮箱和一次性测试串。
+// 只验证静态演示，使用合成邮箱和一次性测试串。
 import { chromium, expect } from '@playwright/test'
 import assert from 'node:assert/strict'
+import { demoUrl, restrictRequests } from './static-demo.mjs'
 
-const url = new URL(process.env.DEMO_URL ?? 'http://127.0.0.1:4174/', import.meta.url)
-if (url.protocol !== 'file:' && !['localhost', '127.0.0.1'].includes(url.hostname))
-  throw new Error('仅验收本机演示站点')
+const url = demoUrl()
 url.hash = '/mailboxes'
 const browser = await chromium.launch({ channel: process.env.PW_CHANNEL || 'chrome' })
 try {
@@ -14,19 +13,7 @@ try {
     const errors = []
     page.on('pageerror', (e) => errors.push(e.message))
     page.on('dialog', (d) => d.accept())
-    await page.route('**/*', (r) => {
-      const req = r.request()
-      const target = new URL(req.url())
-      if (
-        target.origin !== url.origin ||
-        target.pathname.startsWith('/api/') ||
-        ['xhr', 'fetch'].includes(req.resourceType())
-      ) {
-        errors.push('Unexpected request: ' + target.pathname)
-        return r.abort()
-      }
-      return r.continue()
-    })
+    await restrictRequests(page, url, errors)
     const button = (name) => page.getByRole('button', { name, exact: true })
     const click = (name) => button(name).click()
     const field = (name) => page.locator('[name="' + name + '"]')
